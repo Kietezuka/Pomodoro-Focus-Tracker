@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodoro Focus Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body style="font-family: 'Noto Color Emoji', 'Roboto', sans-serif">
+    <section
+      id="main-section"
+      class="min-h-dvh w-dvh min-w-[750px] m-1 p-4 bg-sky-50 flex flex-col items-center justify-center"
+    >
+      <div id="container" class="w-4/5 h-full">
+        <h2 class="text-3xl text-sky-950 mt-10">Pomodoro Focus Tracker</h2>
+        <h4 class="text-xl text-sky-800">
+          A simple way to stay focused and productive.
+        </h4>
+        <div class="w-full flex justify-end">
+          <button
+            id="history-btn"
+            type="button"
+            class="text-sm bg-white rounded-lg p-1"
+          ></button>
+          <button
+            id="delete-all-btn"
+            type="button"
+            class="text-sm bg-white rounded-lg p-1 ml-3"
+          >
+            🗑️
+          </button>
+        </div>
+        <div
+          id="input-div"
+          class="my-8 flex flex-row w-full justify-between gap-0 items-end"
+        >
+          <input
+            type="text"
+            name="title"
+            id="title"
+            placeholder="What do you want to focus on today?"
+            required
+            class="rounded-l-lg w-[50%] p-2 h-[40px]"
+          />
+          <div class="flex flex-col w-[15%]">
+            <label for="working-time" class="text-xs mb-1"
+              >⏱️ Focus Duration</label
+            >
+            <select
+              name="working-time"
+              id="working-time"
+              required
+              class="bg-white p-1 h-[40px] w-full"
+            >
+              <option value="25:00">25:00</option>
+              <option value="30:00">30:00</option>
+              <option value="35:00">35:00</option>
+              <option value="40:00">40:00</option>
+              <option value="45:00">45:00</option>
+              <option value="50:00">50:00</option>
+              <option value="55:00">55:00</option>
+              <option value="60:00">60:00</option>
+            </select>
+          </div>
+          <div class="flex flex-col w-[15%]">
+            <label for="break-time" class="text-xs mb-1"
+              >☕ Break Duration</label
+            >
+            <select
+              name="break-time"
+              id="break-time"
+              required
+              class="bg-white p-2 h-[40px] w-full"
+            >
+              <option value="05:00">05:00</option>
+              <option value="10:00">10:00</option>
+              <option value="15:00">15:00</option>
+              <option value="20:00">20:00</option>
+              <option value="25:00">25:00</option>
+              <option value="30:00">30:00</option>
+              <option value="35:00">35:00</option>
+              <option value="40:00">40:00</option>
+              <option value="45:00">45:00</option>
+              <option value="50:00">50:00</option>
+              <option value="55:00">55:00</option>
+              <option value="60:00">60:00</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col w-[10%]">
+            <label for="total-Cycles" class="text-xs mb-1">Cycles</label>
+            <input
+              type="number"
+              name="total-Cycles"
+              id="total-Cycles"
+              value="1"
+              min="1"
+              class="bg-white w-full p-1 h-[40px]"
+            />
+          </div>
+
+          <button
+            type="button"
+            id="add-btn"
+            class="rounded-r-lg bg-white w-[5%] h-[40px]"
+          >
+            ➕
+          </button>
+        </div>
+
+        <table
+          id="task-table"
+          class="border border-sky-700 w-full mt-10 bg-sky-300/30"
+        >
+          <thead class="border border-sky-700">
+            <tr>
+              <th class="w-[60%] border border-sky-700">📝</th>
+              <th class="w-[20%] border border-sky-700">⏳</th>
+              <th class="w-[10%] border border-sky-700">🔁</th>
+              <th class="w-[5%] border border-sky-700"></th>
+              <th class="w-[5%] border border-sky-700"></th>
+            </tr>
+          </thead>
+          <tbody id="task-tbody"></tbody>
+        </table>
+
+        <table
+          id="history-table"
+          class="border border-sky-700 bg-sky-300/30 w-full hidden mt-3"
+        >
+          <thead class="border border-sky-700">
+            <tr>
+              <th class="w-[50%] border border-sky-700">📝</th>
+              <th class="w-[10%] border border-sky-700">⏳</th>
+              <th class="w-[5%] border border-sky-700">🔁</th>
+              <th class="w-[15%]">🟢</th>
+              <th class="w-[5%]">➡️</th>
+              <th class="w-[15%]">🏁</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+    <section
+      id="working-section"
+      class="min-w-[750px] m-1 p-4 bg-sky-50 h-dvh flex flex-col items-center justify-center hidden"
+    >
+      <h3 id="task-title" class="text-2xl text-center"></h3>
+      <h1 id="time-left" class="mt-10 text-8xl text-center"></h1>
+      <div class="mt-10 w-full flex flex-row justify-center gap-5">
+        <button id="working-pause-start-btn" type="button" class="text-lg p-1">
+          ⏸️</button
+        ><button id="working-end-btn" type="button" class="text-lg p-1">
+          🛑
+        </button>
+      </div>
+    </section>
+    <section
+      id="break-section"
+      class="min-w-[750px] m-1 p-4 bg-sky-50 h-dvh flex flex-col items-center justify-center hidden"
+    >
+      <h2 class="text-3xl text-center" id="break-message"></h2>
+      <h4 class="text-xl text-center" id="break-h4"></h4>
+      <h1 id="break-time-left" class="mt-10 text-8xl text-center"></h1>
+      <div class="mt-10 w-full flex flex-row justify-center gap-5">
+        <button id="break-pause-start-btn" type="button" class="text-sm p-1">
+          ⏸️</button
+        ><button id="break-stop-btn" type="button" class="text-sm p-1">
+          🛑
+        </button>
+      </div>
+    </section>
+    <script src="index.js"></script>
+  </body>
+</html>
