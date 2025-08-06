@@ -15,7 +15,7 @@ Create tasks, run cycles, track progress, and store your data persistently using
 
 ## 🕒 Demo
 
-**Live Demo:** [https://battletail.netlify.app/](https://battletail.netlify.app/)
+**Live Demo:** [https://pomodorofocustracker.netlify.app/](https://pomodorofocustracker.netlify.app/)
 
 ---
 
